@@ -4,44 +4,18 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import HeroSection from "../components/home/HeroSection.astro";
 import WhyKiprod from "../components/home/WhyKiprod.astro";
 import EcosystemSection from "../components/home/EcosystemSection.astro";
-import ImpactGallery from "../components/home/ImpactGallery.astro";
-import InsightsSection from "../components/home/InsightsSection.astro";
 import FinalPositioningSection from "../components/home/FinalPositioningSection.astro";
 
-import { getPublishedInsights } from "../lib/insights";
-
-const featuredInsights = (await getPublishedInsights()).slice(0, 3);
 ---
 
 <BaseLayout
   title="KIPROD – Strengthening Credit Risk. Building Resilient Institutions."
-  description="KIPROD helps financial institutions understand capability gaps, strengthen governance, develop institutional capability, and support continuous performance improvement."
+  description="KIPROD is an institutional strengthening and performance improvement firm focused on credit-risk performance, connecting insight, capability, execution and continuous improvement."
   activePath="/"
 >
 
   <!-- 01 — HERO -->
   <HeroSection />
-
-
-  <!-- 02 — WHO WE SERVE -->
-  <section class="institutional-strip">
-    <div class="section-inner">
-
-      <div class="section-tag">
-        Who we serve
-      </div>
-
-      <div class="institutional-list">
-        <span>Banks</span>
-        <span>SACCOs</span>
-        <span>Microfinance</span>
-        <span>Credit Providers</span>
-        <span>Government & Regulators</span>
-        <span>DFIs & Cooperatives</span>
-      </div>
-
-    </div>
-  </section>
 
 
   <!-- 03 — THE KIPROD DIFFERENCE -->
@@ -53,7 +27,7 @@ const featuredInsights = (await getPublishedInsights()).slice(0, 3);
 
 
   <!-- 05 — CAPABILITY IN ACTION -->
-  <ImpactGallery />
+  
 
 
   <!-- 06 — EXPERIENCE & INSTITUTIONAL RELEVANCE -->
@@ -65,16 +39,9 @@ const featuredInsights = (await getPublishedInsights()).slice(0, 3);
         Experience & institutional relevance
       </div>
 
-      <h2 class="section-heading reveal">
-        Built Around the Realities of
-        <em>Financial Institutions</em>
-      </h2>
+      <h2 class="section-heading reveal">Institutional experience &amp; <em>professional expertise</em></h2>
 
-      <p class="section-sub reveal">
-        KIPROD supports institutions across critical areas of
-        governance, credit risk, capability development,
-        institutional performance and strategic improvement.
-      </p>
+      <p class="section-sub reveal">KIPROD brings together specialist expertise in credit risk, governance, professional learning and operational strengthening. Our corporate engagements and the professional heritage of our principals are distinct sources of experience.</p>
 
       <div class="experience-grid">
 
@@ -116,7 +83,7 @@ const featuredInsights = (await getPublishedInsights()).slice(0, 3);
             href="/institute"
             class="text-link"
           >
-            Explore Institutional Experience →
+            Explore Institute Research →
           </a>
 
         </div>
@@ -137,7 +104,7 @@ const featuredInsights = (await getPublishedInsights()).slice(0, 3);
             href="/about"
             class="btn-secondary"
           >
-            About KIPROD →
+            About KIPROD &amp; our specialists →
           </a>
 
         </div>
@@ -149,13 +116,7 @@ const featuredInsights = (await getPublishedInsights()).slice(0, 3);
   </section>
 
 
-  <!-- 07 — LATEST INSIGHTS -->
-  <InsightsSection
-    posts={featuredInsights}
-  />
-
-
-  <!-- 08 — FINAL INSTITUTIONAL CTA -->
+  <!-- Engagement pathways -->
   <FinalPositioningSection />
 
 </BaseLayout>

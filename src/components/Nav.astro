@@ -3,7 +3,7 @@ const { activePath = "/" } = Astro.props;
 
 const primaryLinks = [
   { href: "/", label: "Home" },
-  { href: "/#approach", label: "Methodology" },
+  { href: "/methodology", label: "Methodology" },
   { href: "/institute", label: "Institute" },
   { href: "/academy", label: "Academy" },
   { href: "/partnerships", label: "RMS" },
@@ -30,7 +30,7 @@ const links = [...primaryLinks, ...secondaryLinks];
   <ul class="nav-links">
     {primaryLinks.map((l) => (
       <li>
-        <a href={l.href} class={activePath === l.href || (l.href === "/#approach" && activePath === "/") ? "nav-link-active" : undefined}>
+        <a href={l.href} class={activePath === l.href ? "nav-link-active" : undefined}>
           {l.label}
         </a>
       </li>

@@ -7,7 +7,7 @@ import SearchOverlay from "../components/SearchOverlay.astro";
 
 const {
   title = "KIPROD",
-  description = "KIPROD strengthens credit risk governance, capability development, and operational execution across financial institutions—from insight to capability to execution.",
+  description = "KIPROD strengthens credit-risk performance through institutional insight, professional capability, accountable execution and continuous improvement.",
   activePath = "/",
   canonicalPath,
   articleDate,
@@ -29,7 +29,7 @@ const graph: Record<string, unknown>[] = [
     name: "KIPROD Risk Management Services Ltd",
     url: SITE_URL,
     logo: `${SITE_URL}/assets/kiprod-logo-2026.png`,
-    description: "Institutional strengthening, credit risk management, capability development and advisory support for financial institutions."
+    description: "Institutional strengthening and performance improvement focused on credit-risk performance."
   },
   {
     "@type": "WebSite",
@@ -116,7 +116,7 @@ Skip to content
     // Reveal animations
     const reveals = document.querySelectorAll('.reveal');
 
-    if (reveals.length) {
+    if (reveals.length && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       const observer = new IntersectionObserver(
         (entries) => {
           entries.forEach((e) => {
@@ -130,7 +130,7 @@ Skip to content
       );
 
       reveals.forEach((el) => observer.observe(el));
-    }
+    } else { reveals.forEach((el) => el.classList.add('visible')); }
 
     // Navbar shadow on scroll
     const nav = document.querySelector('nav');

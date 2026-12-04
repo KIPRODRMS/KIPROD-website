@@ -25,20 +25,16 @@ const insights = await getPublishedInsights();
     </h1>
 
     <p class="section-sub reveal">
-      The Institute is the insight engine of the KIPROD Institutional
-      Engagement Methodology. Through structured discovery, governance
-      analysis, portfolio intelligence and executive research, we help
-      institutions understand their current capability before recommending
-      learning, advisory or implementation support.
+      The Institute provides institutional research, credit-risk intelligence, assessments and executive conversations that inform decisions. Institutions may request targeted insight directly or a broader structured assessment where appropriate.
     </p>
 
     <div class="page-actions reveal">
 
       <a
-        href="/contact?assessment=ilca"
+        href="/contact?interest=executive"
         class="btn-primary"
       >
-        Start Your Institutional Assessment →
+        Request an Executive Conversation →
       </a>
 
       <a
@@ -102,11 +98,7 @@ const insights = await getPublishedInsights();
   Institute Publications <em>Research, Executive Briefs & Governance Intelligence</em>
 </h2>
       <p class="section-sub reveal">
-  The Institute is the starting point of the KIPROD methodology. Through ILCA,
-  ICDF, and ICAR engagements, institutions gain a structured understanding of
-  governance, capability, operational, and strategic priorities before
-  progressing into learning, advisory, implementation, and continuous
-  performance support.
+  The Institute provides decision-useful research and executive dialogue, as well as optional ILCA, ICDF and ICAR engagements where a broader understanding is required.
 </p>
 
       <InsightGrid posts={insights} columns={2} />
@@ -144,16 +136,16 @@ const insights = await getPublishedInsights();
       <div style="margin-top: 18px" class="reveal">
   <a
     class="nav-cta"
-    href="/contact?assessment=ilca"
+    href="/contact?interest=executive"
     style="text-decoration: none"
   >
-    Start Your Institutional Assessment →
+    Request an Executive Conversation →
   </a>
 
   <span style="display:inline-block; width: 10px"></span>
 
-  <a href="/contact" class="arm-link">
-    Talk to KIPROD &rarr;
+  <a href="/contact?assessment=ilca" class="arm-link">
+    Request an Institutional Assessment &rarr;
   </a>
 </div>
     </div>
