@@ -51,25 +51,25 @@ but it is not a prerequisite for targeted services.
 <div class="implementation-grid">
 
 <div class="implementation-card">
-<div class="implementation-number">01</div>
+
 <h3>Institutional Capability Assessment</h3>
 <p>An optional structured assessment to clarify broader governance, risk and capability priorities.</p>
 </div>
 
 <div class="implementation-card">
-<div class="implementation-number">02</div>
+
 <h3>Academy Programmes</h3>
 <p>Targeted or institution-wide capability development, whether priorities are already defined or informed by assessment.</p>
 </div>
 
 <div class="implementation-card">
-<div class="implementation-number">03</div>
+
 <h3>RMS Implementation</h3>
 <p>Advisory and practical implementation support aligned to identified institutional needs.</p>
 </div>
 
 <div class="implementation-card">
-<div class="implementation-number">04</div>
+
 <h3>Command Centre</h3>
 <p>Executive visibility, board oversight, early-warning intelligence and execution tracking for sustained improvement.</p>
 </div>
@@ -99,39 +99,39 @@ but it is not a prerequisite for targeted services.
 
         <div class="inst-form reveal">
           <div class="form-heading">Request an Institutional Engagement</div>
-          <div class="form-sub">Complete the form below and our team will arrange a confidential institutional discussion..</div>
+          <div class="form-sub">Complete the form to prepare an enquiry in your email application. Review it and send it to KIPROD.</div>
 
-          <form>
+          <form id="institutional-enquiry" action="mailto:info@kiprodrisk.co.ke" method="post" enctype="text/plain">
             <div class="form-row">
               <div class="form-group">
-                <label class="form-label">Full Name *</label>
-                <input class="form-input" type="text" name="full_name" required placeholder="John Martin Ambetsa" />
+                <label class="form-label" for="full_name">Full Name *</label>
+                <input class="form-input" type="text" name="full_name" id="full_name" required placeholder="John Martin Ambetsa" />
               </div>
               <div class="form-group">
-                <label class="form-label">Institution Name *</label>
-                <input class="form-input" type="text" name="institution_name" required placeholder="Your Institution" />
+                <label class="form-label" for="institution_name">Institution Name *</label>
+                <input class="form-input" type="text" name="institution_name" id="institution_name" required placeholder="Your Institution" />
               </div>
             </div>
 
             <div class="form-row">
               <div class="form-group">
-                <label class="form-label">Role / Title *</label>
-                <input class="form-input" type="text" name="role_title" required placeholder="CEO / Credit Manager" />
+                <label class="form-label" for="role_title">Role / Title *</label>
+                <input class="form-input" type="text" name="role_title" id="role_title" required placeholder="CEO / Credit Manager" />
               </div>
               <div class="form-group">
-                <label class="form-label">Email Address *</label>
-                <input class="form-input" type="email" name="email" required placeholder="you@institution.org" />
+                <label class="form-label" for="email">Email Address *</label>
+                <input class="form-input" type="email" name="email" id="email" required placeholder="you@institution.org" />
               </div>
             </div>
 
             <div class="form-row">
               <div class="form-group">
-                <label class="form-label">Phone Number *</label>
-                <input class="form-input" type="tel" name="phone" required placeholder="+254 700 000 000" />
+                <label class="form-label" for="phone">Phone Number *</label>
+                <input class="form-input" type="tel" name="phone" id="phone" required placeholder="+254 700 000 000" />
               </div>
               <div class="form-group">
-                <label class="form-label">Type of Institution (Dropdown) *</label>
-                <select class="form-select" name="institution_type" required>
+                <label class="form-label" for="institution_type">Type of Institution (Dropdown) *</label>
+                <select class="form-select" name="institution_type" id="institution_type" required>
                   <option value="" disabled selected>Select type</option>
                   <option value="Commercial Bank">Commercial Bank</option>
                   <option value="Sacco">Sacco</option>
@@ -150,10 +150,10 @@ but it is not a prerequisite for targeted services.
             </div>
 
             <div class="form-group">
-              <label class="form-label">Area of Interest (Dropdown) *</label>
-              <select class="form-select" name="area_of_interest" required>
+              <label class="form-label" for="area_of_interest">Area of Interest (Dropdown) *</label>
+              <select class="form-select" name="area_of_interest" id="area_of_interest" required>
                 <option value="" disabled selected>Select your interest</option>
-                <option value="Institutional Learning & Capability Assessment (ILCA)">Institutional Learning &amp; Capability Assessment (ILCA)</option>
+                <option value="Executive Conversation">Executive Conversation</option><option value="Policy and SOP Development">Policy and SOP Development</option><option value="Credit Recovery Improvement">Credit Recovery Improvement</option><option value="Institutional Learning & Capability Assessment (ILCA)">Institutional Learning &amp; Capability Assessment (ILCA)</option>
                 <option value="Governance Visibility Review">Governance Visibility Review</option>
                 <option value="Academy Programmes">Academy Programmes</option>
                 <option value="Credit Risk & Portfolio Management">Credit Risk & Portfolio Management</option>
@@ -167,29 +167,28 @@ but it is not a prerequisite for targeted services.
             </div>
 
             <div class="form-group">
-              <label class="form-label">Institutional Priorities *</label>
+              <label class="form-label" for="need_description">Institutional Priorities *</label>
               <textarea
                 class="form-textarea"
-                name="need_description"
+                name="need_description" id="need_description"
                 required
                 placeholder="Tell us about your governance, operational, capability or strategic priorities."
               ></textarea>
             </div>
 
             <div class="form-group">
-              <label class="form-label">Preferred Contact Method</label>
+              <label class="form-label" for="preferred_meeting_time">Preferred meeting time (optional)</label>
               <input
                 class="form-input"
                 type="text"
-                name="preferred_meeting_time"
-                required
+                name="preferred_meeting_time" id="preferred_meeting_time"
                 placeholder="e.g. Weekday mornings, afternoons"
               />
             </div>
 
-            <button type="submit" class="form-submit">Submit Request →</button>
+            <button type="submit" class="form-submit">Prepare Enquiry Email →</button>
             <div class="form-sub" style="margin-top: 10px">
-              By submitting, you are starting an institutional discussion. We respond within 2 business days.
+              Your email application will open with your enquiry. No request is sent until you send the email. Please do not include confidential customer or portfolio records.
             </div>
           </form>
         </div>
@@ -221,10 +220,18 @@ assessment, learning, advisory, or implementation pathway.
         Once we receive your enquiry, our team reviews your institutional priorities, confirms the most appropriate engagement pathway, and schedules a confidential discussion. From there, we recommend the next steps based on your governance, capability, operational, and strategic objectives.
       </p>
       <div style="margin-top: 18px" class="reveal">
-        <a href="/about" class="nav-cta" style="text-decoration: none">Explore the KIPROD Methodology →</a>
+        <a href="/methodology" class="nav-cta" style="text-decoration: none">Explore the KIPROD Methodology →</a>
         <span style="display:inline-block; width: 10px"></span>
-        <a href="/partnerships" class="arm-link">Review engagement phases →</a>
+        <a href="/partnerships" class="arm-link">Explore advisory and implementation →</a>
       </div>
     </div>
   </section>
-</BaseLayout>
+<script>
+const form = document.querySelector<HTMLFormElement>('#institutional-enquiry');
+const interest = form?.querySelector<HTMLSelectElement>('[name="area_of_interest"]');
+const params = new URLSearchParams(window.location.search);
+const map: Record<string,string> = { executive:'Executive Conversation', advisory:'RMS Implementation', monitoring:'Command Centre', training:'Academy Programmes' };
+const selected = params.get('assessment') === 'ilca' ? 'Institutional Learning & Capability Assessment (ILCA)' : map[params.get('interest') || ''];
+if (interest && selected) interest.value = selected;
+form?.addEventListener('submit', (event) => { event.preventDefault(); const data = new FormData(form); const body = Array.from(data.entries()).map(([key,value]) => key.replace(/_/g,' ') + ': ' + String(value)).join('\n'); window.location.href = 'mailto:info@kiprodrisk.co.ke?subject=' + encodeURIComponent('KIPROD institutional enquiry') + '&body=' + encodeURIComponent(body); });
+</script></BaseLayout>

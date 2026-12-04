@@ -1,87 +1,15 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import FacultySection from "../components/FacultySection.astro";
 ---
-
-<BaseLayout
-  title="About KIPROD - Institutional Strengthening for Financial Institutions"
-  description="KIPROD is an institutional strengthening firm helping financial institutions move from institutional insight through capability development and execution into continuous improvement."
-  activePath="/about"
->
-  <section class="page-header">
-    <div class="page-header-inner">
-      <h1 class="page-heading">About <em>KIPROD</em></h1>
-      <div class="page-divider"></div>
-      <p class="page-sub">KIPROD is an institutional strengthening firm that helps financial institutions understand institutional priorities, build required capabilities, strengthen execution and sustain performance improvement.</p>
-      <p class="page-sub" style="margin-top:16px;">KIPROD operates an integrated institutional strengthening ecosystem spanning insight, capability development, execution support and continuous improvement.</p>
-      <div class="page-actions">
-        <a href="/contact" class="btn-primary">Discuss an Institutional Priority &rarr;</a>
-        <a href="#ecosystem" class="btn-secondary">Explore the KIPROD Ecosystem &rarr;</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="about about-refine">
-    <div class="section-inner">
-      <div class="section-tag reveal">Institutional Identity</div>
-      <h2 class="section-heading reveal">An institutional strengthening partner for <em>financial institutions</em></h2>
-      <p class="section-sub reveal">KIPROD works with banks, SACCOs, microfinance institutions, fintechs and other organisations to identify institutional capability gaps, develop practical solutions and support implementation across governance, credit risk, capability development and operational performance.</p>
-      <p class="section-sub reveal" style="margin-top:16px;">KIPROD responds to an institution's priorities and readiness. Where needs are already clear, targeted learning, advisory or implementation can begin directly. Structured assessment is available where a broader diagnostic view is needed.</p>
-    </div>
-  </section>
-
-  <section class="institutional about-refine model-section">
-    <div class="section-inner">
-      <div class="section-tag reveal">KIPROD Institutional Strengthening Model</div>
-      <h2 class="section-heading reveal">Insight &rarr; Capability &rarr; Execution &rarr; <em>Continuous Improvement</em></h2>
-      <p class="section-sub reveal">Institutional strengthening is grounded in context and priorities. Insight identifies institutional realities and gaps. Capability equips boards, leaders and teams to respond. Execution translates priorities into practice. Continuous Improvement maintains visibility, accountability and progress as risks and institutional needs continue to evolve.</p>
-
-      <div class="model-grid">
-        <div class="model-card reveal"><span>01</span><h3>Insight</h3><p>Understand institutional realities, priorities, risks and capability gaps.</p></div>
-        <div class="model-card reveal"><span>02</span><h3>Capability</h3><p>Build the knowledge, systems and institutional capability required to respond.</p></div>
-        <div class="model-card reveal"><span>03</span><h3>Execution</h3><p>Translate priorities and capability into stronger governance and operations.</p></div>
-        <div class="model-card reveal"><span>04</span><h3>Continuous Improvement</h3><p>Monitor performance, emerging risks, accountability and sustained progress.</p></div>
-      </div>
-
-      <div class="framework-pair">
-        <div class="framework-box reveal"><div class="mini-title">Simplified client journey</div><div class="framework-flow">Discover &rarr; Develop &rarr; Sustain</div><p>A useful description of institutional development, not a mandatory sequence for every engagement.</p></div>
-        <div class="framework-box reveal"><div class="mini-title">Delivery ecosystem</div><div class="framework-flow">Institute &rarr; Academy &rarr; RMS &rarr; Command Centre</div><p>Four complementary capabilities institutions can access according to their needs, rather than mandatory sequential steps.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="about about-refine" id="engagement-journey" style="background:var(--white);">
-    <div class="section-inner">
-      <div class="section-tag reveal">How KIPROD Engages Institutions</div>
-      <h2 class="section-heading reveal">An optional pathway to <em>institutional insight</em></h2>
-      <p class="section-sub reveal">Where institutions require a wider diagnostic view, the structured methodology clarifies needs and informs an appropriate improvement roadmap.</p>
-      <div class="engagement-grid">
-        <article class="engagement-card reveal"><div class="engagement-number">01</div><h3>Assess</h3><p>The institution completes the Institutional Learning &amp; Capability Assessment.</p><span class="engagement-tool">Formal tool: ILCA</span></article>
-        <article class="engagement-card reveal"><div class="engagement-number">02</div><h3>Review</h3><p>KIPROD analyses institutional priorities, patterns and capability gaps.</p><span class="engagement-tool">Internal KIPROD Review</span></article>
-        <article class="engagement-card reveal"><div class="engagement-number">03</div><h3>Discover</h3><p>A structured discovery conversation explores the institutional context behind the findings.</p><span class="engagement-tool">Formal framework: ICDF</span></article>
-        <article class="engagement-card reveal"><div class="engagement-number">04</div><h3>Roadmap</h3><p>KIPROD develops the capability report and tailored institutional strengthening roadmap.</p><span class="engagement-tool">Formal output: ICAR + roadmap</span></article>
-      </div>
-    </div>
-  </section>
-
-  <section class="institutional about-refine">
-    <div class="section-inner">
-      <div class="about-grid about-two-col">
-        <div class="mini-panel reveal" style="background:var(--cream);"><div class="mini-title">Vision</div><div class="mini-note">To be a leading institutional strengthening partner, enabling resilient governance, capable institutions and sustainable performance across Africa's financial sector.</div></div>
-        <div class="mini-panel reveal" style="background:var(--cream);"><div class="mini-title">Mission</div><div class="mini-note">To strengthen financial institutions through institutional insight, capability development and practical execution support that improves governance, risk management and organisational performance.</div></div>
-      </div>
-
-      <div class="mini-panel reveal challenge-panel">
-        <div class="mini-title">The challenge</div>
-        <div class="mini-note">Institutional performance challenges rarely arise from a single gap. Even where policies and technical knowledge exist, performance can weaken when governance, capability, operational systems, data and execution disciplines are not sufficiently connected.</div>
-        <div class="mini-note" style="margin-top:16px;">Common weaknesses include:</div>
-        <ul class="bullets compact-bullets">
-          <li><span class="dot"></span>Institutional priorities are not clearly diagnosed.</li><li><span class="dot"></span>Governance and accountability are fragmented.</li><li><span class="dot"></span>Capability gaps remain unidentified.</li><li><span class="dot"></span>Monitoring and escalation are inconsistent.</li><li><span class="dot"></span>Decisions are not supported by adequate insight or data.</li><li><span class="dot"></span>Policies are not translated into operational practice.</li><li><span class="dot"></span>Improvement initiatives are not sustained over time.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="about about-refine" style="background:var(--white);">
+<BaseLayout title="About KIPROD | Institutional Strengthening and Credit Risk" description="Learn about KIPROD’s institutional purpose, professional heritage, specialist expertise and integrated credit-risk performance approach." activePath="/about">
+<section class="page-header"><div class="page-header-inner"><h1 class="page-heading">About <em>KIPROD</em></h1><div class="page-divider"></div><p class="page-sub">An institutional strengthening and performance improvement firm focused on credit-risk performance.</p><div class="page-actions"><a href="/contact" class="btn-primary">Discuss an Institutional Priority &rarr;</a><a href="#ecosystem" class="btn-secondary">Explore Our Capabilities &rarr;</a></div></div></section>
+<section class="about about-refine"><div class="section-inner"><div class="section-tag">Who we are &amp; our purpose</div><h2 class="section-heading">Strengthening Credit Risk. <em>Building Resilient Institutions.</em></h2><p class="section-sub">KIPROD Risk Management Services Ltd supports financial institutions in strengthening governance, credit-risk decision-making, professional capability, operational execution and sustainable performance. Our purpose is to connect institutional priorities with practical improvement.</p><div class="about-grid about-two-col" style="margin-top:24px"><div class="mini-panel"><div class="mini-title">Vision</div><p class="mini-note">To be a leading institutional strengthening partner, enabling resilient governance, capable institutions and sustainable performance across Africa's financial sector.</p></div><div class="mini-panel"><div class="mini-title">Mission</div><p class="mini-note">To strengthen financial institutions through institutional insight, capability development, practical execution support and continuous improvement.</p></div></div></div></section>
+<section class="institutional about-refine"><div class="section-inner"><div class="section-tag">Professional heritage and evolution</div><h2 class="section-heading">Corporate identity. <em>Accumulated professional experience.</em></h2><p class="section-sub">KIPROD Risk Management Services Ltd was established in 2022. Its institutional approach draws on the professional experience of its principals, faculty and associates in banking, credit risk, governance, professional development and operational strengthening. Experience gained through previous organisations or individual engagements is professional heritage, not automatically an assignment of KIPROD Risk Management Services Ltd.</p><p class="section-sub" style="margin-top:16px">Institutional assignments undertaken directly by KIPROD, prior professional assignments and institutions represented by programme participants are distinct categories of experience.</p></div></section>
+<section class="about about-refine" id="engagement-journey"><div class="section-inner"><div class="section-tag">Philosophy and methodology</div><h2 class="section-heading">Institutional performance is <em>interconnected.</em></h2><p class="section-sub">Knowledge and skills matter, alongside governance, risk appetite, information, systems, policies, controls, execution discipline and management oversight. Our integrated methodology connects Insight &rarr; Capability &rarr; Execution &rarr; Continuous Improvement.</p><p class="section-sub" style="margin-top:16px">KIPROD engages institutions according to their identified priorities and current level of institutional readiness. Where an institution has already established its needs, we can support targeted capability development, advisory or implementation directly. Where a broader understanding is required, our structured institutional assessment methodology helps clarify priorities and guide an appropriate improvement pathway.</p><a href="/methodology" class="arm-link">Explore our structured methodology &rarr;</a></div></section>
+<FacultySection />
+<section class="institutional about-refine" id="ecosystem"><div class="section-inner"><div class="section-tag">Four delivery capabilities</div><h2 class="section-heading">One firm. <em>Four connected capabilities.</em></h2><div class="ecosystem-about-grid"><article class="ecosystem-about-card"><h3>KIPROD Credit Risk Institute</h3><p>Institutional research, credit-risk intelligence, assessments and executive conversations that inform institutional decisions.</p><a href="/institute" class="arm-link">Explore capability &rarr;</a></article><article class="ecosystem-about-card"><h3>KIPROD Risk Management Academy</h3><p>Applied professional capability development that connects knowledge and skills with workplace performance.</p><a href="/academy" class="arm-link">Explore capability &rarr;</a></article><article class="ecosystem-about-card"><h3>KIPROD Risk Management Services</h3><p>Institutional advisory, governance strengthening, policies, SOPs, processes, controls and implementation support.</p><a href="/partnerships" class="arm-link">Explore capability &rarr;</a></article><article class="ecosystem-about-card"><h3>KIPROD Command Centre</h3><p>Management visibility, performance monitoring, early warning, accountability, action tracking and continuous institutional improvement.</p><a href="/command-centre" class="arm-link">Explore capability &rarr;</a></article></div></div></section>
+<section class="about about-refine" style="background:var(--white);">
     <div class="section-inner">
       <div class="section-tag reveal">Values</div>
       <h2 class="section-heading reveal">Principles that guide every <em>institutional engagement</em></h2>
@@ -95,31 +23,11 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       </div>
     </div>
   </section>
-
-  <section class="institutional about-refine" id="ecosystem">
-    <div class="section-inner">
-      <div class="section-tag reveal">KIPROD Institutional Strengthening Ecosystem</div>
-      <h2 class="section-heading reveal">Four connected parts of <em>institutional strengthening</em></h2>
-      <p class="section-sub reveal">KIPROD is the firm. The Institute, Academy, RMS and Command Centre form the connected delivery ecosystem through which insight, capability, execution and continuous improvement are supported.</p>
-      <div class="ecosystem-about-grid">
-        <div class="ecosystem-about-card reveal"><span>Insight</span><h3>KIPROD Credit Risk Institute</h3><p>Research, institutional diagnostics, executive intelligence and capability reporting.</p></div>
-        <div class="ecosystem-about-card reveal"><span>Capability</span><h3>KIPROD Risk Management Academy</h3><p>Executive learning, institutional programmes, LMS pathways and board development.</p></div>
-        <div class="ecosystem-about-card reveal"><span>Execution</span><h3>KIPROD RMS</h3><p>Advisory, policy development, governance strengthening and implementation support.</p></div>
-        <div class="ecosystem-about-card reveal"><span>Continuous Improvement</span><h3>KIPROD Command Centre</h3><p>Executive visibility, early-warning intelligence, board oversight and execution tracking for sustained institutional improvement.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="about about-refine" style="background:var(--white);">
-    <div class="section-inner">
-      <div class="institutional-inner">
-        <div class="reveal"><div class="section-tag">Begin the Journey</div><h2 class="section-heading">Start with <em>your priorities</em></h2><p class="inst-desc">Institutions may approach KIPROD with clearly identified training, advisory or implementation requirements. Where needs are less defined, we can begin with structured discovery and assessment.</p><p class="inst-desc">The Institutional Learning &amp; Capability Assessment (ILCA) is an optional structured entry into our methodology, followed where appropriate by review, discovery, capability reporting and a tailored roadmap.</p></div>
-        <div class="inst-form reveal"><div class="form-heading">Begin with Institutional Insight</div><p class="form-sub">Discuss a specific priority or request a structured assessment where it would add value.</p><div class="journey-actions"><a href="/contact?assessment=ilca" class="btn-primary">Begin the ILCA &rarr;</a><a href="/contact" class="btn-secondary">Discuss an Institutional Priority &rarr;</a><a href="#engagement-journey" class="journey-text-link">Understand the Engagement Journey &rarr;</a></div></div>
-      </div>
-    </div>
-  </section>
+<section class="about about-refine"><div class="section-inner"><div class="section-tag">Professional standards and engagement</div><h2 class="section-heading">Start with <em>your priorities.</em></h2><p class="section-sub">We respect institutional confidentiality, governance and internal authorisation processes. Engagements are scoped to agreed priorities, with clear responsibilities and appropriate follow-through.</p><div class="journey-actions" style="margin-top:24px;align-items:flex-start"><a class="arm-link" href="/contact?interest=executive">Request an Executive Conversation &rarr;</a>
+<a class="arm-link" href="/academy#programme">Explore Training and Capability Development &rarr;</a>
+<a class="arm-link" href="/contact?interest=advisory">Discuss Institutional Advisory and Implementation &rarr;</a>
+<a class="arm-link" href="/contact?assessment=ilca">Request an Institutional Assessment &rarr;</a></div></div></section>
 </BaseLayout>
-
 <style>
   .about-refine{padding:66px 0}
   .model-grid,.engagement-grid,.ecosystem-about-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:34px}
