@@ -5,6 +5,9 @@ import HeroSection from "../components/home/HeroSection.astro";
 import WhyKiprod from "../components/home/WhyKiprod.astro";
 import EcosystemSection from "../components/home/EcosystemSection.astro";
 import FinalPositioningSection from "../components/home/FinalPositioningSection.astro";
+import InsightGrid from "../components/InsightGrid.astro";
+import { getPublishedInsights } from "../lib/insights";
+const featuredInsights = (await getPublishedInsights()).slice(0,3);
 
 ---
 
@@ -26,7 +29,16 @@ import FinalPositioningSection from "../components/home/FinalPositioningSection.
   <EcosystemSection />
 
 
-  <!-- 05 — CAPABILITY IN ACTION -->
+  <!-- 05 — SELECTED INSIGHTS -->
+  <section class="about home-insights" id="insights-preview">
+    <div class="section-inner">
+      <div class="section-tag reveal">KIPROD Credit Risk Institute</div>
+      <h2 class="section-heading reveal">Selected <em>Credit Risk Insights</em></h2>
+      <p class="section-sub reveal">Practical perspectives on governance, portfolio quality and institutional decision-making for boards and financial sector leaders.</p>
+      <InsightGrid posts={featuredInsights} columns={3} />
+      <a href="/insights" class="home-insights-all">Explore all insights &rarr;</a>
+    </div>
+  </section>
   
 
 
@@ -291,4 +303,11 @@ import FinalPositioningSection from "../components/home/FinalPositioningSection.
 
   }
 
+  /* A compact preview of already-published research, without reviving a long gallery. */
+  .home-insights { background:var(--white); padding:clamp(52px,5vw,72px) 0; }
+  :global(.home-insights .insight-grid--3) { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)) !important; gap:16px; background:transparent; margin-top:28px; }
+  :global(.home-insights .download-card) { border:1px solid rgba(9,34,74,.1); padding:26px 22px; }
+  .home-insights-all { display:inline-block; margin-top:22px; color:var(--navy);font-size:.92rem;font-weight:700;text-decoration:underline; text-underline-offset:3px; }
+  @media (max-width:900px) { :global(.home-insights .insight-grid--3) { grid-template-columns:repeat(2,minmax(0,1fr)) !important; } }
+  @media (max-width:600px) { :global(.home-insights .insight-grid--3) { grid-template-columns:1fr !important; } }
 </style>

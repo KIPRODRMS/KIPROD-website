@@ -37,25 +37,27 @@ const associateAreas = [
     <div class="faculty-grid">
       {
         rendered.map(({ member, Content }) => (
-          <article class="faculty-card reveal">
+          <article class:list={["faculty-card", "reveal", { "faculty-card--lead": member.data.order === 1 }]}>
             <div class="faculty-card-header">
+              <span class="faculty-category">{member.data.order === 1 ? "Institutional leadership" : "Specialist faculty"}</span>
               <h3 class="faculty-name">{member.data.name}</h3>
               {member.data.subtitle && <div class="faculty-subtitle">{member.data.subtitle}</div>}
               <div class="faculty-role">{member.data.role}</div>
             </div>
-            <div class="faculty-bio">
-              <Content />
+            <div class="faculty-strength">
+              <span class="faculty-strength-label">Core contribution</span>
+              <p>{member.data.keyStrength}</p>
             </div>
+            <details class="faculty-bio-details">
+              <summary>Read professional background</summary>
+              <div class="faculty-bio"><Content /></div>
+            </details>
             <div class="faculty-spec-label">Specialization areas</div>
             <ul class="faculty-specs">
               {member.data.specializations.map((item) => (
                 <li>{item}</li>
               ))}
             </ul>
-            <div class="faculty-strength">
-              <span class="faculty-strength-label">Key strength</span>
-              <p>{member.data.keyStrength}</p>
-            </div>
           </article>
         ))
       }
@@ -85,3 +87,17 @@ const associateAreas = [
     </div>
   </div>
 </section>
+
+<style>
+  /* One clear leadership profile, followed by two specialist profiles. */
+  .faculty-section .faculty-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; margin-top:32px; }
+  .faculty-section .faculty-card--lead { grid-column:1 / -1; }
+  .faculty-section .faculty-card { min-width:0; padding:28px; }
+  .faculty-category { display:block; margin-bottom:8px; font:700 .68rem/1.4 var(--font-mono);text-transform:uppercase;letter-spacing:.08em;color:#946021; }
+  .faculty-bio-details { border-top:1px solid rgba(9,34,74,.14); margin:16px 0 18px; padding-top:14px; }
+  .faculty-bio-details summary { cursor:pointer; color:var(--navy);font-size:.88rem;font-weight:700;list-style-position:inside; }
+  .faculty-bio-details summary:hover { color:#946021; }
+  .faculty-bio-details .faculty-bio { margin-top:12px; }
+  .faculty-section .faculty-strength { margin-top:12px; }
+  @media(max-width:760px) { .faculty-section .faculty-grid { grid-template-columns:1fr !important; } .faculty-section .faculty-card--lead { grid-column:auto; } .faculty-section .faculty-card { padding:23px 20px; } }
+</style>
