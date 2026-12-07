@@ -99,9 +99,13 @@ but it is not a prerequisite for targeted services.
 
         <div class="inst-form reveal">
           <div class="form-heading">Request an Institutional Engagement</div>
-          <div class="form-sub">Complete the form to prepare an enquiry in your email application. Review it and send it to KIPROD.</div>
+          <div class="form-sub" id="enquiry-instructions">Complete the form to prepare an enquiry in your email application. Review it and send it to KIPROD.</div>
 
           <form id="institutional-enquiry" action="mailto:info@kiprodrisk.co.ke" method="post" enctype="text/plain">
+            <div class="form-group" style="position:absolute;left:-10000px" aria-hidden="true">
+              <label for="website">Leave this field empty</label><input type="text" name="website" id="website" tabindex="-1" autocomplete="off" />
+            </div>
+            <input type="hidden" name="_started_at" id="enquiry-started-at" value="" />
             <div class="form-row">
               <div class="form-group">
                 <label class="form-label" for="full_name">Full Name *</label>
@@ -186,8 +190,9 @@ but it is not a prerequisite for targeted services.
               />
             </div>
 
-            <button type="submit" class="form-submit">Prepare Enquiry Email →</button>
-            <div class="form-sub" style="margin-top: 10px">
+            <button type="submit" class="form-submit" id="enquiry-submit">Prepare Enquiry Email →</button>
+            <p id="enquiry-feedback" role="status" aria-live="polite" style="margin-top:12px"></p>
+            <div class="form-sub" id="enquiry-footnote" style="margin-top: 10px">
               Your email application will open with your enquiry. No request is sent until you send the email. Please do not include confidential customer or portfolio records.
             </div>
           </form>
@@ -233,5 +238,43 @@ const params = new URLSearchParams(window.location.search);
 const map: Record<string,string> = { executive:'Executive Conversation', advisory:'RMS Implementation', monitoring:'Command Centre', training:'Academy Programmes' };
 const selected = params.get('assessment') === 'ilca' ? 'Institutional Learning & Capability Assessment (ILCA)' : map[params.get('interest') || ''];
 if (interest && selected) interest.value = selected;
-form?.addEventListener('submit', (event) => { event.preventDefault(); const data = new FormData(form); const body = Array.from(data.entries()).map(([key,value]) => key.replace(/_/g,' ') + ': ' + String(value)).join('\n'); window.location.href = 'mailto:info@kiprodrisk.co.ke?subject=' + encodeURIComponent('KIPROD institutional enquiry') + '&body=' + encodeURIComponent(body); });
+const startedAt = document.querySelector<HTMLInputElement>('#enquiry-started-at');
+if (startedAt) startedAt.value = String(Date.now());
+const directEnabled = import.meta.env.PUBLIC_KIPROD_DIRECT_ENQUIRIES === 'true';
+const button = document.querySelector<HTMLButtonElement>('#enquiry-submit');
+const feedback = document.querySelector<HTMLElement>('#enquiry-feedback');
+const instructions = document.querySelector<HTMLElement>('#enquiry-instructions');
+const footnote = document.querySelector<HTMLElement>('#enquiry-footnote');
+if (directEnabled) {
+  if (button) button.textContent = 'Send Enquiry to KIPROD →';
+  if (instructions) instructions.textContent = 'Submit your enquiry securely to the KIPROD team. A confirmation will appear after successful delivery.';
+  if (footnote) footnote.textContent = 'Please do not include confidential customer or portfolio records. You can also email info@kiprodrisk.co.ke directly.';
+}
+form?.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const data = new FormData(form);
+  if (!directEnabled) {
+    const body = Array.from(data.entries()).filter(([key]) => key !== 'website' && key !== '_started_at').map(([key,value]) => key.replace(/_/g,' ') + ': ' + String(value)).join('\n');
+    window.location.href = 'mailto:info@kiprodrisk.co.ke?subject=' + encodeURIComponent('KIPROD institutional enquiry') + '&body=' + encodeURIComponent(body);
+    return;
+  }
+  if (button) button.disabled = true;
+  if (feedback) feedback.textContent = 'Sending your enquiry…';
+  try {
+    const response = await fetch('/api/enquiry', {
+      method:'POST', headers:{ 'Content-Type':'application/json' },
+      body:JSON.stringify(Object.fromEntries(data.entries()))
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok || !result.ok) throw new Error(result.message || 'Unable to submit at present.');
+    if (feedback) feedback.textContent = 'Your enquiry has been delivered to KIPROD. Thank you; our team will review it.';
+    form.reset();
+    if (interest && selected) interest.value = selected;
+    if (startedAt) startedAt.value = String(Date.now());
+  } catch (error) {
+    if (feedback) feedback.textContent = 'We could not confirm delivery. Please email info@kiprodrisk.co.ke directly. Your form has not been cleared.';
+  } finally {
+    if (button) button.disabled = false;
+  }
+});
 </script></BaseLayout>
