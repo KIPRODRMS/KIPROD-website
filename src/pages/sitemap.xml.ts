@@ -1,5 +1,5 @@
 import type { APIRoute } from "astro";
-import { SITE_URL } from "../config/site";
+import { publicCanonicalUrl } from "../config/site";
 import { getPublishedInsights, insightSlug } from "../lib/insights";
 
 // Collect static public pages automatically. New .astro pages are discovered
@@ -37,7 +37,7 @@ export const GET: APIRoute = async () => {
     if (isPublicPath(path)) routes.add(path);
   }
   const entries = [...routes].sort((a, b) => a.localeCompare(b))
-    .map((path) => `  <url><loc>${xmlEscape(new URL(path, SITE_URL).href)}</loc></url>`);
+    .map((path) => `  <url><loc>${xmlEscape(publicCanonicalUrl(path))}</loc></url>`);
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries.join("\n")}\n</urlset>\n`;
   return new Response(xml, {
     headers: { "Content-Type": "application/xml; charset=utf-8" }

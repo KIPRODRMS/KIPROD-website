@@ -2,7 +2,7 @@
 import "../styles/global.css";
 import Nav from "../components/Nav.astro";
 import Footer from "../components/Footer.astro";
-import { SITE_URL } from "../config/site";
+import { SITE_URL, publicCanonicalUrl } from "../config/site";
 import SearchOverlay from "../components/SearchOverlay.astro";
 
 const {
@@ -13,7 +13,7 @@ const {
   articleDate,
 } = Astro.props;
 
-const canonical = new URL(canonicalPath ?? Astro.url.pathname, SITE_URL).href;
+const canonical = publicCanonicalUrl(canonicalPath ?? Astro.url.pathname);
 const deploymentEnvironment = process.env.VERCEL_ENV;
 const isPreview = import.meta.env.DEV ||
   (deploymentEnvironment !== undefined && deploymentEnvironment !== "production");

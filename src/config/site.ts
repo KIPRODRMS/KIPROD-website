@@ -15,3 +15,12 @@ export function getCapabilityPlatformLink() {
     external: CAPABILITY_PLATFORM_LIVE,
   };
 }
+
+/** Public canonical URL policy: root keeps its slash; other pages omit it. */
+export function publicCanonicalUrl(path: string): string {
+  const url = new URL(path, SITE_URL);
+  url.pathname = url.pathname.replace(/\/+$/, "") || "/";
+  url.search = "";
+  url.hash = "";
+  return url.href;
+}
